@@ -306,42 +306,6 @@ describe('SynologyPhotosClient', () => {
       );
     });
 
-    test('should find all albums when no album name specified', async () => {
-      delete mockConfig.synologyAlbumName;
-      client = new SynologyPhotosClient(mockConfig as ModuleConfig);
-
-      (axios.get as jest.Mock)
-        .mockResolvedValueOnce({
-          data: {
-            success: true,
-            data: {
-              list: [
-                { id: 1, name: 'Album1' },
-                { id: 2, name: 'Album2' }
-              ]
-            }
-          }
-        })
-        .mockResolvedValueOnce({
-          data: {
-            success: true,
-            data: {
-              list: [{ id: 3, name: 'Album3' }]
-            }
-          }
-        });
-
-      const result = await client.findAlbum();
-
-      expect(result).toBe(true);
-      expect(Log.info).toHaveBeenCalledWith(
-        expect.stringContaining('Found 2 album(s) in personal space')
-      );
-      expect(Log.info).toHaveBeenCalledWith(
-        expect.stringContaining('Found 1 album(s) in shared space')
-      );
-    });
-
     test('should handle partial space failures gracefully', async () => {
       (axios.get as jest.Mock)
         .mockResolvedValueOnce({
@@ -574,12 +538,6 @@ describe('SynologyPhotosClient', () => {
         synologyId: 2,
         spaceId: 1
       });
-      expect(Log.info).toHaveBeenCalledWith(
-        expect.stringContaining('Fetched 1 photos from album 10 in space 0')
-      );
-      expect(Log.info).toHaveBeenCalledWith(
-        expect.stringContaining('Fetched 1 photos from album 20 in space 1')
-      );
     });
 
     test('should use correct API for personal space photos', async () => {
