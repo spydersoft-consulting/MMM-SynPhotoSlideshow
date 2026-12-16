@@ -22,6 +22,7 @@
   "type": "commonjs",
   "license": "MIT",
   "dependencies": {
+    "dotenv": "^17.2.3",
     "axios": "^1.7.7",
     "exif-js": "^2.3.0",
     "node-cache": "^5.1.2",
@@ -46,7 +47,6 @@
     "@typescript-eslint/eslint-plugin": "^8.46.4",
     "@typescript-eslint/parser": "^8.46.4",
     "babel-jest": "^30.2.0",
-    "dotenv": "^17.2.3",
     "eslint": "^9.39.1",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import-x": "^4.16.1",

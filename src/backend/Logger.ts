@@ -54,10 +54,7 @@ class Logger {
    */
   // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
   private _isMethodEnabled(method: Function): boolean {
-    // When setLogLevel disables a method, it replaces it with: function () {}
-    // We can detect this by checking the function's string representation
     const funcStr = method.toString();
-    // Empty stub functions are very short and contain only "function () {}"
     return funcStr.length > 25 || funcStr.includes('native code');
   }
 
@@ -87,7 +84,6 @@ class Logger {
    */
   debug(message: string, ...args: unknown[]): void {
     const logger = this._getLogger();
-    // Only log if the debug method hasn't been disabled by setLogLevel
     if (this._isMethodEnabled(logger.debug)) {
       logger.debug(this._formatMessage(message), ...args);
     }
@@ -98,7 +94,6 @@ class Logger {
    */
   log(message: string, ...args: unknown[]): void {
     const logger = this._getLogger();
-    // Only log if the log method hasn't been disabled by setLogLevel
     if (this._isMethodEnabled(logger.log)) {
       logger.log(this._formatMessage(message), ...args);
     }
