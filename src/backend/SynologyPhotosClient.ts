@@ -171,16 +171,6 @@ class SynologyPhotosClient {
 
     const albums: SynologyAlbum[] = response.data.data.list;
 
-    if (!this.albumName) {
-      // Fetch from all albums in this space
-      if (albums.length > 0) {
-        this.albumIds[space.id] = albums.map((album) => album.id);
-        Log.info(`Found ${albums.length} album(s) in ${space.name} space`);
-        return true;
-      }
-      return false;
-    }
-
     // Find specific album by name
     const targetAlbum = albums.find(
       (album) => album.name.toLowerCase() === this.albumName.toLowerCase()
@@ -588,7 +578,7 @@ class SynologyPhotosClient {
         params.space_id = 0;
       }
 
-      Log.info(
+      Log.debug(
         `Fetching photos from album ${albumId} in space ${spaceId} with API: ${params.api}`
       );
 
@@ -599,9 +589,6 @@ class SynologyPhotosClient {
 
       if (response.data.success) {
         const photos = response.data.data.list;
-        Log.info(
-          `Fetched ${photos.length} photos from album ${albumId} in space ${spaceId}`
-        );
         return this.processPhotoList(photos, spaceId);
       }
       Log.error(

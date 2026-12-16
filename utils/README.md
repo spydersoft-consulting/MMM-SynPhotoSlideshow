@@ -284,7 +284,7 @@ Located in `utils/backend/`. These modules run in Node.js and handle server-side
 - `findTags()` - Find tags by name across spaces
 - `fetchPhotos()` - Main entry point to fetch all photos
 - `fetchSharedAlbumPhotos()` - Fetch from shared album using token
-- `fetchAllPhotos()` - Fetch all photos from personal space
+- `fetchAllPhotos()` - Fetch all photos from personal and shared spaces
 - `fetchAlbumPhotos(albumId)` - Fetch photos from specific album
 - `fetchPhotosByTagInSpace(tagId, spaceId)` - Fetch photos by tag in specific space
 - `removeDuplicatePhotos(photos)` - Deduplicate photos using synologyId
