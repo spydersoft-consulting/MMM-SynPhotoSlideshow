@@ -49,6 +49,16 @@ class Logger {
   }
 
   /**
+   * Check if a log method is enabled (not replaced by setLogLevel with empty function)
+   * @private
+   */
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
+  private _isMethodEnabled(method: Function): boolean {
+    const funcStr = method.toString();
+    return funcStr.length > 25 || funcStr.includes('native code');
+  }
+
+  /**
    * Log info message
    */
   info(message: string, ...args: unknown[]): void {
@@ -73,14 +83,20 @@ class Logger {
    * Log debug message
    */
   debug(message: string, ...args: unknown[]): void {
-    this._getLogger().debug(this._formatMessage(message), ...args);
+    const logger = this._getLogger();
+    if (this._isMethodEnabled(logger.debug)) {
+      logger.debug(this._formatMessage(message), ...args);
+    }
   }
 
   /**
-   * Log general message
+   * Log general message (LOG level)
    */
   log(message: string, ...args: unknown[]): void {
-    this._getLogger().log(this._formatMessage(message), ...args);
+    const logger = this._getLogger();
+    if (this._isMethodEnabled(logger.log)) {
+      logger.log(this._formatMessage(message), ...args);
+    }
   }
 }
 
